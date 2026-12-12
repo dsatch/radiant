@@ -21,6 +21,7 @@ UserActionObserver.current_user = admin
   "defaults.page.status"  => "Draft",
   "defaults.page.filter"  => "",
   "defaults.page.fields"  => "Keywords, Description",
+  "defaults.page.child_order" => "position",
   "session_timeout"        => 2.weeks.to_i.to_s,
   "default_locale"         => "en",
 }.each do |key, value|
