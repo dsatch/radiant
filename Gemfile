@@ -12,6 +12,7 @@ gem "bcrypt", "~> 3.1"
 # Radiant-specific dependencies
 gem "radius", "~> 0.7"
 gem "acts_as_tree"
+gem "positioning", "~> 0.5"
 gem "RedCloth"
 gem "will_paginate" # TODO: Remove after replacing with built-in pagination
 
