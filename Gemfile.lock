@@ -148,7 +148,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.1-x86_64-linux-musl)
       racc (~> 1.4)
-    positioning (0.5.0)
+    positioning (0.5.1)
       activerecord (>= 7.2)
       activesupport (>= 7.2)
     pp (0.6.3)
@@ -256,7 +256,7 @@ DEPENDENCIES
   bcrypt (~> 3.1)
   debug
   importmap-rails
-  positioning (~> 0.5)
+  positioning (~> 0.5.1)
   propshaft
   puma
   radius (~> 0.7)
