@@ -1,0 +1,91 @@
+#!/bin/sh
+# Rebuilds the integration branch: upstream rails8 with every entry in
+# .integration/branches merged in, in order. Run it on the integration
+# branch with nothing uncommitted. It never pushes.
+#
+# Each entry is a branch on origin (dsatch/radiant), or an upstream pull
+# request written as #NNN, which is merged as it stands on radiant/radiant,
+# so the rebuild always has that pull request's latest version.
+#
+# Conflict resolutions are remembered (git rerere), so a conflict solved
+# once is solved again on every rebuild. If a new conflict stops it:
+# resolve it, git add the files, git commit, then run this again. The notes
+# are kept in .git/integration-notes until the rebuild finishes, since the
+# half-built branch doesn't have them.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if [ "$(git branch --show-current)" != integration ]; then
+  echo "Switch to the integration branch first."; exit 1
+fi
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Commit or stash your changes first."; exit 1
+fi
+git config rerere.enabled true
+git config rerere.autoUpdate true
+
+notes="$(git rev-parse --absolute-git-dir)/integration-notes"
+if [ -d .integration ]; then
+  rm -rf "$notes"
+  mkdir -p "$notes"
+  cp -R .integration "$notes/"
+elif [ -d "$notes/.integration" ]; then
+  echo "Resuming with the notes saved when this rebuild began."
+else
+  echo "No .integration notes here or saved. Check out the integration branch's notes first."; exit 1
+fi
+
+git fetch -q upstream rails8
+git fetch -q origin
+git reset -q --hard upstream/rails8
+
+# A line's entry is its first word; a comment starts with "# ", so "#470"
+# is a pull request and "# ..." is a comment.
+entries=$(awk '{ if ($1 ~ /^#[0-9]+$/) print $1; else { sub(/#.*/, ""); if ($1 != "") print $1 } }' "$notes/.integration/branches")
+for entry in $entries; do
+  case "$entry" in
+    \#*)
+      number=${entry#\#}
+      ref="refs/integration/pr-$number"
+      git fetch -q upstream "+pull/$number/head:$ref"
+      name="radiant/radiant#$number" ;;
+    *)
+      ref="origin/$entry"
+      name="$entry" ;;
+  esac
+  if git merge-base --is-ancestor "$ref" HEAD; then
+    echo "skipped $name: already in rails8, remove it from the list"
+    continue
+  fi
+  if git merge -q --no-ff -m "Merge $name into integration" "$ref" >/dev/null 2>&1; then
+    echo "merged $name"
+  elif [ -z "$(git diff --name-only --diff-filter=U)" ]; then
+    git commit -q --no-edit
+    echo "merged $name, with a remembered resolution"
+  else
+    echo "Conflict merging $name in:"
+    git diff --name-only --diff-filter=U
+    echo "Resolve it, git add the files, git commit, then run this again."
+    exit 1
+  fi
+done
+
+# Fix-ups: changes needed only where two branches meet, which a merge
+# can't record, such as moving a dependency one branch adds into a file
+# another branch creates. Each is a patch, applied in name order.
+for patch in "$notes"/.integration/fixups/*.patch; do
+  [ -e "$patch" ] || continue
+  name=$(basename "$patch" .patch)
+  if git apply --index --3way "$patch"; then
+    git commit -q -m "Integration fix-up: $name"
+    echo "applied fix-up $name"
+  else
+    echo "Fix-up $name no longer applies. Update or remove .integration/fixups/$name.patch, then run this again."
+    exit 1
+  fi
+done
+
+cp -R "$notes/.integration" .
+git add .integration
+git commit -q -m "Add the integration branch's notes and rebuild script"
+rm -rf "$notes"
+echo "Rebuilt. Run the tests, then push with: git push --force-with-lease origin integration"

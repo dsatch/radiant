@@ -1,0 +1,47 @@
+diff --git a/Gemfile.lock b/Gemfile.lock
+index e9fafa74..4adb99ea 100644
+--- a/Gemfile.lock
++++ b/Gemfile.lock
+@@ -11,6 +11,7 @@ PATH
+       propshaft
+       radius (~> 0.7)
+       rails (~> 8.0)
++      rails-i18n (~> 8.0)
+       stimulus-rails
+       turbo-rails
+       will_paginate
+@@ -213,6 +214,9 @@ GEM
+     rails-html-sanitizer (1.7.0)
+       loofah (~> 2.25)
+       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
++    rails-i18n (8.1.2)
++      i18n (>= 0.7, < 2)
++      railties (>= 8.0.0, < 9)
+     railties (8.1.2)
+       actionpack (= 8.1.2)
+       activesupport (= 8.1.2)
+diff --git a/radiant.gemspec b/radiant.gemspec
+index 2a5df012..c266211b 100644
+--- a/radiant.gemspec
++++ b/radiant.gemspec
+@@ -35,6 +35,7 @@ Gem::Specification.new do |s|
+   s.add_dependency "acts_as_tree"
+   s.add_dependency "positioning",     "~> 0.5.1"
+   s.add_dependency "RedCloth"
++  s.add_dependency "rails-i18n",      "~> 8.0" # Rails' own words in other languages (radiant/radiant#486)
+   s.add_dependency "will_paginate" # TODO: Remove after replacing with built-in pagination
+   # Radiant::AdminUI and Radiant::ResourceResponses use OpenStruct, which
+   # Ruby 4.0 no longer includes (radiant/radiant#484).
+diff --git a/config/application.rb b/config/application.rb
+index 128d430a..744ddc15 100644
+--- a/config/application.rb
++++ b/config/application.rb
+@@ -20,7 +20,7 @@ Bundler.require(*Rails.groups)
+ # radiant gem wouldn't load these otherwise.
+ %w[
+   propshaft importmap-rails turbo-rails stimulus-rails bcrypt
+-  radius acts_as_tree positioning RedCloth will_paginate
++  radius acts_as_tree positioning RedCloth rails-i18n will_paginate
+ ].each { |name| require name }
+ 
+ require_relative "../lib/radiant"

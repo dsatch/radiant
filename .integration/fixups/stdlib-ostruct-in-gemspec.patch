@@ -1,0 +1,32 @@
+diff --git a/Gemfile.lock b/Gemfile.lock
+index 7b74e0a5..e9fafa74 100644
+--- a/Gemfile.lock
++++ b/Gemfile.lock
+@@ -6,6 +6,7 @@ PATH
+       acts_as_tree
+       bcrypt (~> 3.1)
+       importmap-rails
++      ostruct
+       positioning (~> 0.5.1)
+       propshaft
+       radius (~> 0.7)
+@@ -164,6 +165,7 @@ GEM
+       racc (~> 1.4)
+     nokogiri (1.19.1-x86_64-linux-musl)
+       racc (~> 1.4)
++    ostruct (0.6.3)
+     positioning (0.5.1)
+       activerecord (>= 7.2)
+       activesupport (>= 7.2)
+diff --git a/radiant.gemspec b/radiant.gemspec
+index ef0c2971..2a5df012 100644
+--- a/radiant.gemspec
++++ b/radiant.gemspec
+@@ -36,4 +36,7 @@ Gem::Specification.new do |s|
+   s.add_dependency "positioning",     "~> 0.5.1"
+   s.add_dependency "RedCloth"
+   s.add_dependency "will_paginate" # TODO: Remove after replacing with built-in pagination
++  # Radiant::AdminUI and Radiant::ResourceResponses use OpenStruct, which
++  # Ruby 4.0 no longer includes (radiant/radiant#484).
++  s.add_dependency "ostruct"
+ end

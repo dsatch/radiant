@@ -1,0 +1,31 @@
+diff --git a/test/integration/i18n_test.rb b/test/integration/i18n_test.rb
+index f42217e5..8828bfd2 100644
+--- a/test/integration/i18n_test.rb
++++ b/test/integration/i18n_test.rb
+@@ -24,7 +24,9 @@ class I18nTest < ActionDispatch::IntegrationTest
+   end
+ 
+   test "the settings page's default language is the site's" do
+-    Radiant::Config["defaults.locale"] = "nl"
++    # Stored without the setting's check: Radiant's tests install no Dutch
++    # language pack, so the settings page wouldn't offer it.
++    Radiant::Config.find_or_initialize_by(key: "defaults.locale").tap { _1[:value] = "nl" }.save!(validate: false)
+     Radiant::Config["default_locale"] = "en"
+     login_as(:existing).update!(locale: "")
+     get admin_pages_path
+diff --git a/test/models/page_child_order_test.rb b/test/models/page_child_order_test.rb
+index 965fb0c1..601316a5 100644
+--- a/test/models/page_child_order_test.rb
++++ b/test/models/page_child_order_test.rb
+@@ -20,8 +20,10 @@ class PageChildOrderTest < ActiveSupport::TestCase
+     Radiant::Config.initialize_cache
+   end
+ 
++  # Stored without the setting's check, as an older database may hold a
++  # value its definition now refuses.
+   def set_child_order(value)
+-    Radiant::Config.find_or_initialize_by(key: "defaults.page.child_order").update!(value: value)
++    Radiant::Config.find_or_initialize_by(key: "defaults.page.child_order").tap { _1[:value] = value }.save!(validate: false)
+   end
+ 
+   def slugs(tag)

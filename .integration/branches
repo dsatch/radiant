@@ -1,0 +1,20 @@
+# What the integration branch merges into upstream rails8, in this order.
+# One per line, then a comment: a branch on origin (dsatch/radiant), or an
+# upstream pull request as #NNN, merged as it stands on radiant/radiant.
+# A branch that depends on another comes after it. Remove a line once its
+# pull request is merged upstream.
+rails8-gemspec          # radiant/radiant#483: Rails 8 gemspec, part of #466
+declare-ostruct         # radiant/radiant#484: ostruct for Ruby 4.0 (fix-up moves it into #483's gemspec)
+extension-module        # radiant/radiant#482: extensions load as engines (#481)
+#470                    # jlong's legacy clean-up (#465); text filters can be defined again
+tag-pagination          # radiant/radiant#475
+page-id-tags            # radiant/radiant#476
+grandchildren-tags      # radiant/radiant#477
+if-date-tags            # radiant/radiant#478
+463-page-tree-expand    # radiant/radiant#479
+page-move               # #471: page-ordering, #479's commits, page-reorder, page-move (no PR yet)
+active-storage          # radiant/radiant#485: Active Storage for uploaded files (readers' photos)
+page-css                # no PR yet: views' page_css back in the admin layout's head
+i18n-fallbacks          # radiant/radiant#486 (issue, no PR yet): English fallbacks, rails-i18n, default language
+forgery-protection      # radiant/radiant#487: admin forms need the authenticity token
+settings-validation     # radiant/radiant#488: setting values checked against their definitions again, and their errors shown

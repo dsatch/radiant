@@ -1,0 +1,25 @@
+diff --git a/config/application.rb b/config/application.rb
+index 93326b6e..c7a8b463 100644
+--- a/config/application.rb
++++ b/config/application.rb
+@@ -14,7 +14,7 @@ Bundler.require(*Rails.groups)
+ # radiant gem wouldn't load these otherwise.
+ %w[
+   propshaft importmap-rails turbo-rails stimulus-rails bcrypt
+-  radius acts_as_tree RedCloth will_paginate
++  radius acts_as_tree positioning RedCloth will_paginate
+ ].each { |name| require name }
+ 
+ require_relative "../lib/radiant"
+diff --git a/radiant.gemspec b/radiant.gemspec
+index eb4b9915..ef0c2971 100644
+--- a/radiant.gemspec
++++ b/radiant.gemspec
+@@ -33,6 +33,7 @@ Gem::Specification.new do |s|
+   s.add_dependency "bcrypt",          "~> 3.1"
+   s.add_dependency "radius",          "~> 0.7"
+   s.add_dependency "acts_as_tree"
++  s.add_dependency "positioning",     "~> 0.5.1"
+   s.add_dependency "RedCloth"
+   s.add_dependency "will_paginate" # TODO: Remove after replacing with built-in pagination
+ end
