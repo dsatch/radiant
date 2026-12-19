@@ -20,7 +20,7 @@ Bundler.require(*Rails.groups)
 # radiant gem wouldn't load these otherwise.
 %w[
   propshaft importmap-rails turbo-rails stimulus-rails bcrypt
-  radius acts_as_tree positioning RedCloth will_paginate
+  radius acts_as_tree positioning RedCloth rails-i18n will_paginate
 ].each { |name| require name }
 
 require_relative "../lib/radiant"
