@@ -17,6 +17,15 @@ class PageReorderTest < ActionDispatch::IntegrationTest
 
   def order = @parent.children.reorder(:position).pluck(:slug)
 
+  # The children action answers bare table rows. Rails 8 tests read pages
+  # with an HTML5 parser, which drops rows outside a table, so read them
+  # inside one.
+  def document_root_element
+    return super unless response.body.lstrip.start_with?("<tr")
+
+    Rails::Dom::Testing.html_document_fragment.parse("<table>#{response.body}</table>")
+  end
+
   def move(page, xhr: true, **params)
     patch position_admin_page_path(pages(page)), params:, xhr:
   end
