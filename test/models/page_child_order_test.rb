@@ -20,8 +20,10 @@ class PageChildOrderTest < ActiveSupport::TestCase
     Radiant::Config.initialize_cache
   end
 
+  # Stored without the setting's check, as an older database may hold a
+  # value its definition now refuses.
   def set_child_order(value)
-    Radiant::Config.find_or_initialize_by(key: "defaults.page.child_order").update!(value: value)
+    Radiant::Config.find_or_initialize_by(key: "defaults.page.child_order").tap { _1[:value] = value }.save!(validate: false)
   end
 
   def slugs(tag)

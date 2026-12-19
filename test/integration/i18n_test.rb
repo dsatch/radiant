@@ -24,7 +24,9 @@ class I18nTest < ActionDispatch::IntegrationTest
   end
 
   test "the settings page's default language is the site's" do
-    Radiant::Config["defaults.locale"] = "nl"
+    # Stored without the setting's check: Radiant's tests install no Dutch
+    # language pack, so the settings page wouldn't offer it.
+    Radiant::Config.find_or_initialize_by(key: "defaults.locale").tap { _1[:value] = "nl" }.save!(validate: false)
     Radiant::Config["default_locale"] = "en"
     login_as(:existing).update!(locale: "")
     get admin_pages_path
