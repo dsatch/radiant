@@ -55,7 +55,13 @@ class ApplicationController < ActionController::Base
     end
 
     def set_user_locale
-      I18n.locale = current_user && !current_user.locale.blank? ? current_user.locale : Radiant::Config['default_locale']
+      I18n.locale = current_user&.locale.presence || site_locale
+    end
+
+    # The site's language: the default language on the settings page
+    # (defaults.locale), else default_locale, which setup used to set.
+    def site_locale
+      Radiant::Config['defaults.locale'].presence || Radiant::Config['default_locale'].presence || I18n.default_locale
     end
 
     def set_timezone

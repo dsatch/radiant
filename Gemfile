@@ -13,6 +13,7 @@ gem "bcrypt", "~> 3.1"
 gem "radius", "~> 0.7"
 gem "acts_as_tree"
 gem "RedCloth"
+gem "rails-i18n", "~> 8.0" # Rails' own words (dates, numbers, validation messages) in other languages
 gem "will_paginate" # TODO: Remove after replacing with built-in pagination
 
 group :development, :test do

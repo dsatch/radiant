@@ -17,6 +17,10 @@ module Radiant
 
     config.time_zone = "UTC"
 
+    # A word or format missing from a language comes from English, rather
+    # than showing "translation missing" or, for dates and times, failing.
+    config.i18n.fallbacks = [:en]
+
     # Autoload lib directory
     config.autoload_paths << Rails.root.join("lib")
     config.eager_load_paths << Rails.root.join("lib")
